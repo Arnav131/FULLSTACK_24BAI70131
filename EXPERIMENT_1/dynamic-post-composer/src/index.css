@@ -1,0 +1,84 @@
+:root {
+  color-scheme: dark;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  --text-h: #fff8e7;
+  --text: #b8c0c4;
+  --muted: #7f8b91;
+  --accent: #30e7c7;
+  --accent-2: #ffb454;
+  --accent-bg: rgba(48, 231, 199, 0.14);
+  --accent-border: rgba(48, 231, 199, 0.52);
+  --success: #42e88f;
+  --warning: #ffbf47;
+  --danger: #ff5470;
+  --border: rgba(255, 255, 255, 0.12);
+  --glass-border: rgba(255, 255, 255, 0.18);
+  --shadow: 0 28px 90px rgba(0, 0, 0, 0.48), 0 1px 0 rgba(255, 255, 255, 0.06) inset;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #050607;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  color: var(--text);
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(125deg, rgba(48, 231, 199, 0.12), transparent 32%),
+    linear-gradient(305deg, rgba(255, 180, 84, 0.1), transparent 36%),
+    linear-gradient(180deg, #050607 0%, #0d0f0f 52%, #050607 100%);
+  background-size: 82px 82px, 82px 82px, auto, auto, auto;
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 0 18%, rgba(255, 255, 255, 0.055) 18% 18.2%, transparent 18.2% 58%, rgba(255, 255, 255, 0.04) 58% 58.2%, transparent 58.2%),
+    repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.018) 0 1px, transparent 1px 14px);
+  -webkit-mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.18));
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.18));
+}
+
+button,
+textarea,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.app-wrapper {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+::selection {
+  color: #04100d;
+  background: var(--accent);
+}
